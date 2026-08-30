@@ -3,7 +3,6 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import FrameworkRenderer from '@/components/Renderers/FrameworkRenderer.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { dashboard } from '@/routes';
 import {
     archive,
     duplicate,
