@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('frameworks', function (Blueprint $table) {
+            $table->id();
+            $table->uuid('uuid')->unique();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->text('short_description')->nullable();
+            $table->string('status')->default('coming_soon');
+            $table->string('difficulty')->default('beginner');
+            $table->unsignedSmallInteger('estimated_minutes')->nullable();
+            $table->string('renderer')->default('form');
+            $table->string('icon')->nullable();
+            $table->boolean('is_featured')->default(false);
+            $table->unsignedInteger('current_version')->default(1);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamp('published_at')->nullable();
+            $table->timestamps();
+
+            $table->index('status');
+            $table->index('slug');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('frameworks');
+    }
+};
