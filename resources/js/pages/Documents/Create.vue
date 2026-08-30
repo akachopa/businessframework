@@ -7,9 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { dashboard } from '@/routes';
-import { index as documentsIndex, store } from '@/routes/documents';
+import { store } from '@/routes/documents';
 
-const props = defineProps<{
+defineProps<{
     business: { name: string; slug: string };
     framework: { name: string; slug: string };
     templates: { id: number; name: string; description: string | null }[];
@@ -22,10 +22,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             { title: 'Dashboard', href: dashboard() },
-            {
-                title: 'Dokumen baru',
-                href: documentsIndex(props.business.slug),
-            },
+            { title: 'Dokumen baru', href: '#' },
         ],
     },
 });
