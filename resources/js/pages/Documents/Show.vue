@@ -10,6 +10,7 @@ import {
     edit,
     print as printDocument,
     restore,
+    review,
 } from '@/routes/documents';
 import type { FrameworkDocumentPayload } from '@/types/workspace';
 
@@ -44,6 +45,16 @@ const schema = props.document.schema ?? { renderer: 'form', sections: [] };
                 </Button>
                 <Button
                     v-if="document.status === 'completed'"
+                    variant="outline"
+                    @click="router.post(review.url(params))"
+                >
+                    Tandai direview
+                </Button>
+                <Button
+                    v-if="
+                        document.status === 'completed' ||
+                        document.status === 'reviewed'
+                    "
                     variant="outline"
                     @click="router.post(archive.url(params))"
                 >

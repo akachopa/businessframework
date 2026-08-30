@@ -7,23 +7,28 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { dashboard } from '@/routes';
-import { store } from '@/routes/documents';
+import { index as documentsIndex, store } from '@/routes/documents';
+
+const props = defineProps<{
+    business: { name: string; slug: string };
+    framework: { name: string; slug: string };
+    templates: { id: number; name: string; description: string | null }[];
+    examples: { id: number; title: string; summary: string | null }[];
+    selectedTemplateId: number | null;
+    selectedExampleId: number | null;
+}>();
 
 defineOptions({
     layout: {
         breadcrumbs: [
             { title: 'Dashboard', href: dashboard() },
-            { title: 'Dokumen baru', href: '#' },
+            {
+                title: 'Dokumen baru',
+                href: documentsIndex(props.business.slug),
+            },
         ],
     },
 });
-
-defineProps<{
-    business: { name: string; slug: string };
-    framework: { name: string; slug: string };
-    templates: { id: number; name: string; description: string | null }[];
-    examples: { id: number; title: string; summary: string | null }[];
-}>();
 </script>
 
 <template>
@@ -79,6 +84,7 @@ defineProps<{
                         v-for="template in templates"
                         :key="template.id"
                         :value="template.id"
+                        :selected="template.id === selectedTemplateId"
                     >
                         {{ template.name }}
                     </option>
@@ -96,6 +102,7 @@ defineProps<{
                         v-for="example in examples"
                         :key="example.id"
                         :value="example.id"
+                        :selected="example.id === selectedExampleId"
                     >
                         {{ example.title }}
                     </option>

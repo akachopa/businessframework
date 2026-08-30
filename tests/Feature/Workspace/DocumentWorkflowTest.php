@@ -101,6 +101,41 @@ it('completes a draft document', function () {
     expect($document->fresh()->status)->toBe(DocumentStatus::Completed);
 });
 
+it('marks a completed document as reviewed', function () {
+    ['user' => $user, 'business' => $business, 'framework' => $framework] = workspace();
+    $document = FrameworkDocument::factory()->completed()->create([
+        'business_id' => $business->id,
+        'framework_id' => $framework->id,
+        'framework_version_id' => $framework->versions()->first()->id,
+        'created_by' => $user->id,
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('documents.review', [$business, $document]))
+        ->assertRedirect();
+
+    expect($document->fresh()->status)->toBe(DocumentStatus::Reviewed);
+    expect($document->fresh()->reviewed_at)->not->toBeNull();
+});
+
+it('does not review a draft document', function () {
+    ['user' => $user, 'business' => $business, 'framework' => $framework] = workspace();
+    $document = FrameworkDocument::factory()->create([
+        'business_id' => $business->id,
+        'framework_id' => $framework->id,
+        'framework_version_id' => $framework->versions()->first()->id,
+        'created_by' => $user->id,
+    ]);
+
+    $this->actingAs($user)
+        ->from(route('documents.show', [$business, $document]))
+        ->post(route('documents.review', [$business, $document]))
+        ->assertRedirect()
+        ->assertSessionHasErrors('document');
+
+    expect($document->fresh()->status)->toBe(DocumentStatus::Draft);
+});
+
 it('rejects complete when required sections are empty', function () {
     ['user' => $user, 'business' => $business, 'framework' => $framework] = workspace([
         'renderer' => 'matrix_2x2',

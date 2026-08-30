@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { dashboard } from '@/routes';
 import { create as businessesCreate } from '@/routes/businesses';
+import { create as compareCreate } from '@/routes/compare';
 import {
     edit as documentsEdit,
     show as documentsShow,
@@ -139,13 +140,22 @@ defineProps<{
 
             <section v-if="comparisonSuggestions.length" class="space-y-3">
                 <h2 class="font-medium">Saran perbandingan</h2>
-                <p
+                <Link
                     v-for="suggestion in comparisonSuggestions"
                     :key="suggestion.message"
-                    class="rounded-xl border p-4 text-sm"
+                    :href="
+                        business
+                            ? compareCreate.url(business.slug, {
+                                  query: {
+                                      framework: suggestion.framework_slug,
+                                  },
+                              })
+                            : '#'
+                    "
+                    class="hover:bg-muted/40 block rounded-xl border p-4 text-sm"
                 >
                     {{ suggestion.message }}
-                </p>
+                </Link>
             </section>
 
             <section class="space-y-3">

@@ -141,6 +141,14 @@ function toggleFavorite(): void {
             </ul>
         </section>
         <section>
+            <h2 class="mb-2 text-xl font-medium">Kasus penggunaan</h2>
+            <ul class="list-disc space-y-1 pl-5">
+                <li v-for="useCase in framework.use_cases" :key="useCase">
+                    {{ useCase }}
+                </li>
+            </ul>
+        </section>
+        <section>
             <h2 class="mb-2 text-xl font-medium">Cara memakai</h2>
             <p class="whitespace-pre-line">{{ framework.instructions }}</p>
         </section>

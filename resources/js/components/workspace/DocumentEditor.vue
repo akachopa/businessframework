@@ -16,6 +16,7 @@ import {
     importMethod,
     print as printDocument,
     restore,
+    review,
     show as showDocument,
 } from '@/routes/documents';
 import type {
@@ -47,6 +48,7 @@ const sourceUuid = ref(props.importSources[0]?.uuid ?? '');
 let timer: ReturnType<typeof setTimeout> | null = null;
 
 const isDraft = props.document.status === 'draft';
+const focusMode = ref(false);
 const params = {
     business: props.document.business.slug,
     document: props.document.uuid,
@@ -134,6 +136,10 @@ function applySuggestion(field: string, value: string): void {
         ...documentData.value,
         [field]: value,
     });
+}
+
+function reviewDocument(): void {
+    router.post(review.url(params));
 }
 
 function completeDocument(): void {
@@ -240,6 +246,16 @@ onBeforeUnmount(() => {
                 <Button
                     v-if="document.status === 'completed'"
                     variant="outline"
+                    @click="reviewDocument"
+                >
+                    Tandai direview
+                </Button>
+                <Button
+                    v-if="
+                        document.status === 'completed' ||
+                        document.status === 'reviewed'
+                    "
+                    variant="outline"
                     @click="archiveDocument"
                 >
                     Arsipkan
@@ -262,6 +278,13 @@ onBeforeUnmount(() => {
                 <Button as-child variant="ghost">
                     <a :href="showDocument.url(params)">Lihat</a>
                 </Button>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    @click="focusMode = !focusMode"
+                >
+                    {{ focusMode ? 'Mode panduan' : 'Mode fokus' }}
+                </Button>
             </div>
         </div>
 
@@ -269,7 +292,10 @@ onBeforeUnmount(() => {
             {{ errorMessage }}
         </p>
 
-        <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
+        <div
+            class="grid gap-6"
+            :class="focusMode ? '' : 'xl:grid-cols-[minmax(0,1fr)_280px]'"
+        >
             <FrameworkRenderer
                 :schema="schema"
                 :data="documentData"
@@ -277,7 +303,7 @@ onBeforeUnmount(() => {
                 @update:data="onFieldUpdate"
             />
 
-            <aside class="space-y-4">
+            <aside v-if="!focusMode" class="space-y-4">
                 <div
                     v-if="document.completion"
                     class="rounded-xl border p-4 text-sm"

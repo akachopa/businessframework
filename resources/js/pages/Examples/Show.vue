@@ -53,10 +53,14 @@ defineProps<{
             <Button v-if="page.props.workspace?.currentBusiness" as-child>
                 <Link
                     :href="
-                        documentsCreate({
-                            business: page.props.workspace.currentBusiness.slug,
-                            framework: example.framework.slug,
-                        })
+                        documentsCreate.url(
+                            {
+                                business:
+                                    page.props.workspace.currentBusiness.slug,
+                                framework: example.framework.slug,
+                            },
+                            { query: { example_id: example.id } },
+                        )
                     "
                 >
                     Gunakan di bisnis saya

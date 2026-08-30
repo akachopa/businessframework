@@ -138,6 +138,12 @@ class FrameworkDocumentService
 
     public function review(FrameworkDocument $document, User $user): FrameworkDocument
     {
+        if ($document->status !== DocumentStatus::Completed) {
+            throw ValidationException::withMessages([
+                'document' => 'Hanya dokumen yang sudah selesai yang dapat ditandai direview.',
+            ]);
+        }
+
         $document->status = DocumentStatus::Reviewed;
         $document->reviewed_at = now();
         $document->save();

@@ -75,6 +75,8 @@ class FrameworkDocumentController extends Controller
                 'description' => $template->description,
             ]),
             'examples' => $framework->examples->map(fn (FrameworkExample $example): array => WorkspacePresenter::example($example)),
+            'selectedTemplateId' => $request->integer('template_id') ?: null,
+            'selectedExampleId' => $request->integer('example_id') ?: null,
         ]);
     }
 
@@ -98,7 +100,13 @@ class FrameworkDocumentController extends Controller
             $attributes['document_data'] = $example->example_data;
         }
 
-        $document = $documents->create($business, $framework, $request->user(), $attributes, $template);
+        $document = $documents->create(
+            $business,
+            $framework,
+            $request->user(),
+            $attributes,
+            $example ? null : $template,
+        );
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Dokumen framework dibuat.']);
 
@@ -174,6 +182,22 @@ class FrameworkDocumentController extends Controller
         }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Dokumen ditandai selesai.']);
+
+        return back();
+    }
+
+    public function review(
+        Request $request,
+        Business $business,
+        FrameworkDocument $document,
+        FrameworkDocumentService $documents,
+    ): RedirectResponse {
+        Gate::authorize('review', $document);
+        abort_unless($document->business_id === $business->id, 404);
+
+        $documents->review($document, $request->user());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Dokumen ditandai sudah direview.']);
 
         return back();
     }

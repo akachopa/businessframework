@@ -47,6 +47,11 @@ class FrameworkDocumentPolicy
         return $this->update($user, $frameworkDocument);
     }
 
+    public function review(User $user, FrameworkDocument $frameworkDocument): bool
+    {
+        return $this->update($user, $frameworkDocument);
+    }
+
     public function duplicate(User $user, FrameworkDocument $frameworkDocument): bool
     {
         return $this->update($user, $frameworkDocument);

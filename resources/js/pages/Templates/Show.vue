@@ -54,10 +54,14 @@ defineProps<{
             >
                 <Link
                     :href="
-                        documentsCreate({
-                            business: page.props.workspace.currentBusiness.slug,
-                            framework: template.framework.slug,
-                        })
+                        documentsCreate.url(
+                            {
+                                business:
+                                    page.props.workspace.currentBusiness.slug,
+                                framework: template.framework.slug,
+                            },
+                            { query: { template_id: template.id } },
+                        )
                     "
                 >
                     Gunakan template

@@ -189,7 +189,7 @@ class FrameworkSchemaService
         return match ($section['type']) {
             'repeatable_text', 'repeatable_statement', 'repeatable_object', 'table', 'evidence_list', 'tags', 'multi_select' => [],
             'boolean' => false,
-            'number', 'percentage', 'currency', 'score', 'rating' => null,
+            'number', 'percentage', 'currency', 'score', 'rating', 'questionnaire_dimension' => null,
             default => '',
         };
     }

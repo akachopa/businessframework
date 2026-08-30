@@ -92,6 +92,9 @@ it('transitions a document from draft to completed to archived', function () {
     $service->complete($document, $user);
     expect($document->fresh()->status)->toBe(DocumentStatus::Completed);
 
+    $service->review($document, $user);
+    expect($document->fresh()->status)->toBe(DocumentStatus::Reviewed);
+
     $service->archive($document, $user);
     expect(FrameworkDocument::withTrashed()->find($document->id)?->trashed())->toBeTrue();
 

@@ -21,7 +21,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             { title: 'Dashboard', href: dashboard() },
-            { title: 'Dokumen', href: '#' },
+            { title: 'Dokumen', href: documentsIndex(props.business.slug) },
         ],
     },
 });

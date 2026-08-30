@@ -84,7 +84,9 @@ function remove(id: string): void {
                 @click="expanded = expanded === item.id ? null : item.id"
             >
                 {{
-                    expanded === item.id ? 'Sembunyikan detail' : 'More details'
+                    expanded === item.id
+                        ? 'Sembunyikan detail'
+                        : 'Detail tambahan'
                 }}
             </button>
             <div v-if="expanded === item.id" class="grid gap-2 md:grid-cols-2">

@@ -62,6 +62,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->middleware('throttle:60,1')
             ->name('documents.data');
         Route::post('documents/{document}/complete', [FrameworkDocumentController::class, 'complete'])->name('documents.complete');
+        Route::post('documents/{document}/review', [FrameworkDocumentController::class, 'review'])->name('documents.review');
         Route::post('documents/{document}/duplicate', [FrameworkDocumentController::class, 'duplicate'])->name('documents.duplicate');
         Route::post('documents/{document}/archive', [FrameworkDocumentController::class, 'archive'])->name('documents.archive');
         Route::post('documents/{document}/restore', [FrameworkDocumentController::class, 'restore'])->name('documents.restore');
