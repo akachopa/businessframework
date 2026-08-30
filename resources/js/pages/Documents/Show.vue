@@ -38,6 +38,12 @@ const schema = props.document.schema ?? { renderer: 'form', sections: [] };
                     {{ document.framework.name }} ·
                     {{ document.period_label }}
                 </p>
+                <p
+                    v-if="document.status === 'draft'"
+                    class="text-muted-foreground mt-2 text-sm"
+                >
+                    Dokumen masih draft. Klik Lanjut mengisi untuk mengedit.
+                </p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <Button v-if="document.status === 'draft'" as-child>

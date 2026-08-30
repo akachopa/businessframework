@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { Check, Circle, LoaderCircle } from '@lucide/vue';
 import FrameworkRenderer from '@/components/Renderers/FrameworkRenderer.vue';
@@ -47,7 +47,7 @@ const errorMessage = ref<string | null>(null);
 const sourceUuid = ref(props.importSources[0]?.uuid ?? '');
 let timer: ReturnType<typeof setTimeout> | null = null;
 
-const isDraft = props.document.status === 'draft';
+const isDraft = computed(() => props.document.status === 'draft');
 const focusMode = ref(false);
 const params = {
     business: props.document.business.slug,
@@ -55,7 +55,7 @@ const params = {
 };
 
 function scheduleSave(): void {
-    if (!isDraft) {
+    if (!isDraft.value) {
         return;
     }
 

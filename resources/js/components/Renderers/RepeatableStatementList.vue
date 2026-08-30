@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,6 +16,14 @@ const emit = defineEmits<{
 }>();
 
 const expanded = ref<string | null>(null);
+
+const visibleItems = computed(() => {
+    if (props.readonly) {
+        return props.modelValue.filter((item) => item.text.trim() !== '');
+    }
+
+    return props.modelValue;
+});
 
 function add(): void {
     emit('update:modelValue', [
@@ -70,13 +78,13 @@ function onTextInput(id: string, event: Event): void {
             </Button>
         </div>
         <div
-            v-if="modelValue.length === 0"
+            v-if="visibleItems.length === 0"
             class="text-muted-foreground rounded-lg border border-dashed p-4 text-sm"
         >
             Belum ada poin.
         </div>
         <article
-            v-for="item in modelValue"
+            v-for="item in visibleItems"
             :key="item.id"
             class="space-y-2 rounded-lg border p-3"
         >
@@ -86,7 +94,7 @@ function onTextInput(id: string, event: Event): void {
                 :aria-label="label"
                 rows="2"
                 placeholder="Tulis pernyataan konkret…"
-                class="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2"
+                class="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
                 @input="onTextInput(item.id, $event)"
             />
             <button
