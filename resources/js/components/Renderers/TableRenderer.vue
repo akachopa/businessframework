@@ -19,7 +19,7 @@ function rows(key: string): Record<string, unknown>[] {
 }
 
 function setRows(key: string, value: Record<string, unknown>[]): void {
-    emit('update:data', { ...props.data, [key]: value });
+    emit('update:data', { [key]: value });
 }
 
 function add(key: string): void {

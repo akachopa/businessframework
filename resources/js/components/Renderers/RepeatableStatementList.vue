@@ -45,6 +45,14 @@ function remove(id: string): void {
         props.modelValue.filter((item) => item.id !== id),
     );
 }
+
+function onTextInput(id: string, event: Event): void {
+    const target = event.target;
+
+    if (target instanceof HTMLTextAreaElement) {
+        update(id, { text: target.value });
+    }
+}
 </script>
 
 <template>
@@ -72,11 +80,14 @@ function remove(id: string): void {
             :key="item.id"
             class="space-y-2 rounded-lg border p-3"
         >
-            <Input
-                :model-value="item.text"
+            <textarea
+                :value="item.text"
                 :disabled="readonly"
                 :aria-label="label"
-                @update:model-value="update(item.id, { text: String($event) })"
+                rows="2"
+                placeholder="Tulis pernyataan konkret…"
+                class="border-input w-full rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2"
+                @input="onTextInput(item.id, $event)"
             />
             <button
                 type="button"

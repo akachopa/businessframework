@@ -23,7 +23,7 @@ const showAll = ref(false);
 const current = computed(() => props.schema.sections[step.value] ?? null);
 
 function set(key: string, value: unknown): void {
-    emit('update:data', { ...props.data, [key]: value });
+    emit('update:data', { [key]: value });
 }
 
 function asStatements(value: unknown): Statement[] {

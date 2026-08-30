@@ -109,8 +109,8 @@ async function persist(): Promise<void> {
     }
 }
 
-function onFieldUpdate(next: Record<string, unknown>): void {
-    documentData.value = next;
+function onFieldUpdate(patch: Record<string, unknown>): void {
+    documentData.value = { ...documentData.value, ...patch };
     scheduleSave();
 }
 
@@ -145,13 +145,28 @@ function reviewDocument(): void {
 function completeDocument(): void {
     if (timer) {
         clearTimeout(timer);
-        void persist().then(() => {
-            router.post(complete.url(params));
-        });
-        return;
+        timer = null;
     }
 
-    router.post(complete.url(params));
+    void persist().then(() => {
+        if (autosave.value === 'failed') {
+            return;
+        }
+
+        router.post(
+            complete.url(params),
+            {},
+            {
+                preserveScroll: true,
+                onError: (errors) => {
+                    const first = errors.document ?? Object.values(errors)[0];
+                    errorMessage.value = Array.isArray(first)
+                        ? String(first[0])
+                        : String(first ?? 'Tidak bisa menandai selesai.');
+                },
+            },
+        );
+    });
 }
 
 function archiveDocument(): void {
@@ -310,7 +325,16 @@ onBeforeUnmount(() => {
                 >
                     <p class="font-semibold">Kelengkapan</p>
                     <p class="text-muted-foreground mt-1">
+                        {{ document.completion.completed }} /
+                        {{ document.completion.total }} bagian ·
                         {{ document.completion.percentage }}%
+                    </p>
+                    <p
+                        v-if="document.completion.missing.length"
+                        class="text-muted-foreground mt-2 text-xs"
+                    >
+                        Belum terisi:
+                        {{ document.completion.missing.join(', ') }}
                     </p>
                 </div>
 

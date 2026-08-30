@@ -41,7 +41,7 @@ const average = computed(() => {
 });
 
 function set(key: string, value: unknown): void {
-    emit('update:data', { ...props.data, [key]: Number(value) });
+    emit('update:data', { [key]: Number(value) });
 }
 
 function score(key: string): number {
